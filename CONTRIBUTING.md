@@ -4,6 +4,8 @@ Thanks for taking a look. I maintain PromptPrinter alone, in my spare time, so a
 
 ## Before you start
 
+- New to the codebase? [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map: folder layout, layer
+  rules, the path of a chat request, the data model and where to test what.
 - A small fix (a bug, a typo, a missing test) can go straight into a pull request.
 - For anything bigger, open an issue first and describe the change. That saves you work on something that doesn't fit.
 - Looking for a first task? Try the issues labelled
@@ -16,7 +18,8 @@ Thanks for taking a look. I maintain PromptPrinter alone, in my spare time, so a
 ## Language
 
 The documentation for users and contributors is in English: the README, this file, [docs/SETUP.md](docs/SETUP.md),
-[docs/DOCKER.md](docs/DOCKER.md) and the terminal app's [README](cli/README.md). Most code comments, the design notes
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DOCKER.md](docs/DOCKER.md) and the terminal app's
+[README](cli/README.md). Most code comments, the design notes
 and the changelog in `docs/` are in German, because that is how the project grew.
 
 Issues, pull requests and reviews can be in English or German. If you don't write German, write new comments in
@@ -29,6 +32,17 @@ You need Node 24 (the version is in [`.nvmrc`](.nvmrc)). Fork the repository, cl
 ```bash
 npm ci
 ```
+
+Or open the repository in a ready-made environment:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/BajKasum/PromptPrinter)
+
+The dev container (`.devcontainer/devcontainer.json`) provides Node 24, runs `npm ci` when it is created and
+forwards port 3000. Type check, lint, unit tests and the production build work in a Codespace straight away,
+because they need no database and no API key. Running the app does not come for free there: it needs the local
+Supabase stack (Docker) and, for real answers, a model such as Ollama, and the browser tests need Docker, the
+Supabase stack and Playwright's browsers. Those parts are not set up in Codespaces yet; use a local checkout
+for them.
 
 Type check, lint, unit tests and the production build need no database and no API key.
 
